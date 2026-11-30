@@ -76,3 +76,13 @@ hide:
 基于 Harbor 运行 96 次容器化实验，对比 Claude Code 与 Codex 在单点代码修复、仓库问答与深度调研上的主从委派表现，从 Model Family、Harness 与插件自身三个层面复盘轨迹与源码。
 
 :octicons-clock-24: 22 min &nbsp; [:octicons-arrow-right-24: 阅读全文](./agy-staff-bench-v1/)
+
+---
+
+### :material-transit-connection-variant: [cospan: 跨 Coding Agent 的统一编排](./cospan-intro/)
+
+> *"Do the simple thing that works."*
+
+通过统一的后台异步委派与渐进式披露协议连接 Antigravity、Codex、Claude Code 与 DeepSeek Harness：为什么以完整的 `Model × Harness` 为最小编排单位、日常跨生态协作场景，以及从纯 prompt 编排走向可编程工作流 `cospan-flow` 的思考。
+
+:octicons-clock-24: 12 min &nbsp; [:octicons-arrow-right-24: 阅读全文](./cospan-intro/)
