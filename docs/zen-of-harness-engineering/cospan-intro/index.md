@@ -10,7 +10,7 @@
 
 [![Cospan 连接 Antigravity、Codex、Claude Code 与 DeepSeek Harness](./assets/design.png)](./assets/design.svg)
 
-*cospan 整体架构：通过统一的后台异步协议连接四个原生 Coding Agent 客户端*
+*cospan 整体架构*
 
 为什么会想做这个工具？主要来自我最近在日常开发中实践 **Multi-Agent Orchestration（多智能体编排）** 时遇到的两个问题：
 
@@ -47,7 +47,7 @@
 
 ![从人工传话到让 Agent 在后台按需调度其他原生客户端](./assets/why.png)
 
-*从人在多个窗口间充当路由器（左），转向由当前主力客户端里的 Host Agent 按需调度同伴（右）*
+*从人工传话到 Host Agent 按需调度*
 
 如上图所示，在产品形态上我也希望保持克制：不另起一个中心化的新工作台让用户切换过去操作，而是把 `cospan` 做成一层轻量的去中心化插件，接入你原本就在使用的主力客户端。真正发起编排的主体主要是当前对话中的 **Host Agent**（用户也可以显式指定），让它在需要时直接在后台派发任务并回收结果。
 
@@ -61,7 +61,7 @@
 
 [![cospan 后台异步委派与渐进式披露流程](./assets/cospan-integration.png)](./assets/cospan-integration.svg)
 
-*后台任务的生命周期：Host Agent 派发任务后保持非阻塞，按需读取受限快照，最终回收干净的交付摘要与变更*
+*后台任务的异步委派与渐进式披露流程*
 
 围绕这两条原则，`cospan` 将跨客户端调用的生命周期收敛为几个基础动作：
 
@@ -73,7 +73,7 @@
   <img src="./assets/sidebar-extension.png" width="420" alt="Antigravity (agy) 与 DeepSeek Harness (dsh) 中的 Cospan 统一侧边栏面板截图" />
 </div>
 
-*在 `agy` 与 `dsh` 侧边栏中统一汇总四个客户端及不同 Git worktree（`wt:*`）下的后台任务进展*
+*agy 与 dsh 中的统一侧边栏面板*
 
 另外，当多个后台任务并行执行时，我们有时也想直接看一眼整体状态，不必专门发消息去问主 Agent。如果平时使用 `agy` 或 `dsh`，安装插件后侧边栏会提供一个统一的任务面板，把四个客户端正在运行的任务、问答摘要以及同一仓库不同 Git worktree 下的关联任务汇总在一起。越来越觉得 `dsh` 的 plugin 设计哲学对于 Agent Harness 来说非常有价值。
 
@@ -87,7 +87,7 @@
 
 ![Gemini 4 Carbon 使用 2 个并行 GPT-6.2-Sol 在后台同时审查 webhook/ 与 retry/](./assets/cuj-carbon-sol.svg)
 
-*在 `agy` 主会话中直接调用后台的 `GPT-6.2-Sol` 做跨模型独立审查，本地开发与测试不受阻塞*
+*在 agy 中调用后台 Sol 并行审查*
 
 **2. 跨生态复用原生能力与模型优势**
 
@@ -97,7 +97,7 @@
   <img src="./assets/cuj-claude-terra-zh.gif" width="560" alt="在 Claude Code 中调用 Codex Terra 打开 375px 手机浏览器自动验证页面遮挡问题" />
 </div>
 
-*主线留在 `Claude Code` 修改代码，调用 `Codex Terra` 打开 `375px` 真实浏览器捕获底部按钮遮挡问题*
+*Claude Code 调用 Terra 做浏览器验证*
 
 这也是我目前用得最多的一类跨端互补：比如目前 `agy` 只支持 Web 端的 Computer Use，遇到需要完整桌面端 **Computer Use** 去准备页面环境、模拟操作或获取数据的场景，我都会直接交给 Codex 的 `Terra`；需要生成配图时，也可以直接调 Codex 使用 `GPT Image`（目前成图效果依然明显好于 Nano Banana）。反过来，在 Codex 或其他客户端里也很适合反向调用 `agy`：因为 `agy` 自己带有 `Opus` 额度，可以让当前的 Host 模型先把所有必要信息全部准备好，再通过 `cospan` 直接调度 `agy` 里的 `Opus` 给出回复或方案，这样非常节省额度，也能很好地利用 `Opus` 模型的审美。
 
@@ -107,7 +107,7 @@
 
 ![Carbon 作为主控与 Astra 敲定方案，派 Hydrogen ×N 并行做实验，经 Sol 审查后由 Hydrogen 完成最后一轮修改](./assets/cuj-research-pipeline.svg)
 
-*按各阶段模型优势组合 `Carbon`、`Astra`、`Hydrogen` 与 `Sol` 的多步协作链路*
+*多模型接力的研发流水线*
 
 实际跑通这类多阶段编排之后也能明显体会到，它其实已经超出了单次点对点工具调用的范畴，本质上是一条**跨 Harness 的固定 Workflow**。
 
