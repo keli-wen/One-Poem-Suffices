@@ -94,7 +94,7 @@
 当主力留在 Claude Code 编写前端组件与单元测试时，如果涉及移动端窄屏下的布局遮挡或多步交互状态，仅靠静态读代码往往很难提前发现。这时可以直接把“打开本地应用、在 `375px` 视口下完整测试优惠券结账流程”委派给支持原生 Computer Use 的 Codex `Terra`：
 
 <div align="center">
-  <img src="./assets/cuj-claude-terra-preview.png" width="560" alt="在 Claude Code 中调用 Codex Terra 打开 375px 手机浏览器自动验证页面遮挡问题" />
+  <img src="./assets/cuj-claude-terra-zh.gif" width="560" alt="在 Claude Code 中调用 Codex Terra 打开 375px 手机浏览器自动验证页面遮挡问题" />
 </div>
 
 *主线留在 `Claude Code` 修改代码，调用 `Codex Terra` 打开 `375px` 真实浏览器捕获底部按钮遮挡问题*
